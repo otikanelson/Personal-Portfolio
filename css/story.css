@@ -64,9 +64,6 @@
 .msg { width: fit-content; max-width: 84%; padding: .7em 1em; margin-bottom: .6em; border-radius: 1.2em 1.2em 1.2em .3em; background: var(--purple); color: #fff; }
 .chat-box { position: absolute; inset: auto 6% 5%; padding: .75em 1.1em; border: 2px solid #c4b5fd; border-radius: 99px; color: #595973; }
 
-/* Nelson leaning in when the site loads (js/peek.js) */
-.peek { position: fixed; z-index: 9; right: 0; bottom: -7vh; height: min(66vh, 84vw); width: auto; max-width: none; visibility: hidden; transform-origin: 100% 100%; pointer-events: none; }
-
 .play { position: fixed; z-index: 8; right: var(--gutter); bottom: 24px; min-height: 48px; padding: 0 22px; border: 0; border-radius: 99px; background: var(--ink); color: var(--bg); font-weight: 650; font-size: 16px; }
 .play:hover { text-decoration: underline; text-underline-offset: .2em; }
 

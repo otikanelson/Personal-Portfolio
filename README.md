@@ -16,7 +16,6 @@ A static site: plain HTML, CSS and JavaScript. Nothing to install.
 ## How it works
 
 - `js/story.js` reads each `<section class="beat">` in `index.html` and blends the phone from one to the next as you scroll. A comment in `index.html` explains every attribute.
-- `js/peek.js` is the photo that leans in when the site loads (GSAP).
 - `js/tools.js` draws the tools graph (GSAP ScrollTrigger).
 - `js/vendor` holds Lenis (smooth scrolling) and GSAP.
 - `projects/` is generated. Don't edit those files by hand.
