@@ -1,0 +1,43 @@
+/* One layout for every project page. Each page sets its own four colours on <body>:
+   --bg page, --ink text, --accent buttons, --on text on buttons. */
+.bar { position: absolute; }
+main { padding: 0 var(--gutter); }
+
+.head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 5vw, 80px); align-items: center; padding-block: 110px clamp(60px, 7vw, 100px); }
+.head.wide { grid-template-columns: minmax(0, 1fr); }
+.head h1 { font-size: clamp(50px, 8.6vw, 150px); overflow-wrap: anywhere; margin-bottom: .2em; }
+.head p { max-width: 26em; font-size: clamp(19px, 1.8vw, 28px); line-height: 1.4; }
+.links .main { padding: 13px 24px; border-radius: 99px; background: var(--accent); color: var(--on); text-decoration: none; }
+.links .main:hover { text-decoration: underline; }
+
+.device { width: min(100%, 330px); margin-inline: auto; padding: 9px; border-radius: 42px; background: #05050a; box-shadow: 0 0 0 2px color-mix(in srgb, var(--ink) 30%, transparent); }
+.device img { width: 100%; height: auto; border-radius: 34px; }
+.wide-shot { width: 100%; height: auto; }
+
+.story { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 64px); padding-block: clamp(40px, 5vw, 70px); border-top: 2px solid var(--ink); }
+.story h2, .shots h2 { font-size: clamp(28px, 2.9vw, 46px); margin-bottom: .5em; }
+.story p + p { margin-top: .8em; }
+
+.shots { padding-block: clamp(40px, 5vw, 70px) clamp(80px, 9vw, 130px); border-top: 2px solid var(--ink); }
+.reel { display: flex; gap: clamp(18px, 2.4vw, 36px); margin-inline: calc(var(--gutter) * -1); padding: 4px var(--gutter) 16px; scroll-padding-inline: var(--gutter); overflow-x: auto; scroll-snap-type: x proximity; }
+.reel figure { flex: 0 0 min(66vw, 270px); scroll-snap-align: start; }
+.reel img { width: 100%; height: auto; border-radius: 22px; }
+.pairs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 48px clamp(24px, 5vw, 80px); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.pair img { width: 100%; aspect-ratio: 9 / 19.2; object-fit: cover; object-position: top; border-radius: 22px; }
+.stack { display: grid; gap: clamp(32px, 5vw, 72px); }
+.stack img { width: 100%; height: auto; }
+figcaption { margin-top: 10px; font-size: 16px; line-height: 1.4; }
+.shots h2 + .reel, .shots h2 + .stack, .shots h2 + .pairs { margin-top: 28px; }
+.pairs + h2 { margin-top: 72px; }
+
+.next { display: block; padding: clamp(48px, 7vw, 100px) var(--gutter); text-decoration: none; }
+.next span { display: block; font-weight: 550; }
+.next b { font: 850 clamp(44px, 8vw, 130px)/1 Anybody, sans-serif; font-stretch: 78%; }
+.next:hover b { text-decoration: underline; text-decoration-thickness: .05em; }
+
+@media (max-width: 760px) {
+    .head, .story { grid-template-columns: minmax(0, 1fr); }
+    .head { padding-top: 84px; }
+    .device { width: min(74vw, 290px); }
+}

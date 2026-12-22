@@ -1,723 +1,272 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nelson Otika | Software Engineer</title>
-    <meta name="description" content="Nelson Otika - Mobile Development Engineer specializing in React Native, Flutter, and cross-platform solutions. View my portfolio of mobile applications and client projects.">
-    <link rel="shortcut icon" type="image/png" href="images/Browser_Logo.png">
-    
-    <!-- Preconnect to external domains -->
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
-    
-    <!-- Preload critical CSS -->
-    <link rel="preload" href="styles.css" as="style">
-    
-    <!-- Critical CSS inline or external -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"></noscript>
-    
-    <!-- Google Fonts with display=swap for better performance -->
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-    
-    <!-- EmailJS with defer -->
-    <script defer src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Nelson Otika, mobile developer in Lagos</title>
+    <meta name="claude:search" content="A scroll-driven personal portfolio for a mobile developer, in purple and white with a dark mode. One phone stays on screen and opens each app as you scroll, then links to a page for each project. Ends with experience and a tools diagram drawn like a git graph.">
+    <meta name="description" content="Nelson Otika builds mobile apps with React Native and TypeScript. Scroll through Insightory, AfroChinaTrade, Duo Recall, AjoSave and more.">
+    <meta property="og:title" content="Nelson Otika, mobile developer in Lagos">
+    <meta property="og:description" content="One phone, six apps. Scroll and it presents itself.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://nelsonotika.vercel.app/">
+    <meta property="og:image" content="https://nelsonotika.vercel.app/images/apps/share.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/story.css">
+    <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
 </head>
 
 <body>
-    <!-- Loading Screen -->
-    <div id="loading-screen" style="position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: var(--bg, #0a0a0a); display: flex; align-items: center; justify-content: center; z-index: 9999; transition: opacity 0.5s ease, visibility 0.5s ease;">
-        <div style="text-align: center;">
-            <div style="width: 50px; height: 50px; border: 3px solid rgba(124, 58, 237, 0.3); border-top-color: #7c3aed; border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 16px;"></div>
-            <p style="color: var(--text-secondary, #9ca3af); font-size: 0.9rem;">Loading...</p>
+    <a class="skip" href="#details">Skip the show, go to the details</a>
+    <div class="progress" id="progress"></div>
+
+    <header class="bar">
+        <a href="#top">Nelson Otika</a>
+        <nav aria-label="Main">
+            <a class="wide" href="#insightory">Apps</a>
+            <a href="#details">Experience</a>
+            <a class="wide" href="other-work.html">Other work</a>
+            <a href="#contact">Contact</a>
+            <button class="theme" id="theme" type="button" aria-label="Switch between light and dark"><svg class="moon" viewBox="0 0 24 24"><path d="M20.7 14.6A8.6 8.6 0 0 1 9.4 3.3 9 9 0 1 0 20.7 14.6Z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M11 1h2v4h-2zM11 19h2v4h-2zM1 11h4v2H1zM19 11h4v2h-4zM3.5 4.9l1.4-1.4 2.8 2.8-1.4 1.4zM16.3 17.7l1.4-1.4 2.8 2.8-1.4 1.4zM3.5 19.1l2.8-2.8 1.4 1.4-2.8 2.8zM16.3 6.3l2.8-2.8 1.4 1.4-2.8 2.8z"/></svg></button>
+        </nav>
+    </header>
+
+    <main>
+        <!--
+          THE SHOW
+          Each <section class="beat"> is one moment. The phone reads these attributes:
+            data-screen  which screen the phone shows (matches a data-name inside .phone-screen)
+            data-enter   how that screen arrives: push | unlock | open | close | switch
+            data-bg      page colour: plain | soft | bold | night (set in css/base.css)
+            data-tint    colour of the circle behind the phone (data-halo="0" hides it)
+            data-pose    phone position: x (in % of page width), turn, tilt, lean (degrees), scale
+          To add a moment, copy a section and change the words and attributes. No JS needed.
+        -->
+        <div class="show" id="top">
+
+            <div class="stage" aria-hidden="true">
+                <div class="halo" id="halo"></div>
+                <div class="phone" id="phone">
+                    <div class="phone-edge"></div><div class="phone-edge"></div><div class="phone-edge"></div>
+                    <div class="phone-edge"></div><div class="phone-edge"></div><div class="phone-edge"></div>
+
+                    <div class="phone-front">
+                        <div class="phone-screen">
+                            <div class="screen lock" data-name="lock">
+                                <p class="lock-time" id="clock">7:01</p>
+                                <p class="lock-date" id="date">Lagos</p>
+                                <div class="note">
+                                    <img src="images/logo.png" alt="">
+                                    <p><b>Nelson</b>Hi. Keep scrolling, I'll show you around.</p>
+                                </div>
+                            </div>
+                            <div class="screen home" data-name="home">
+                                <div><img src="images/apps/icon-insightory.webp" alt=""><span>Insightory</span></div>
+                                <div><img src="images/apps/icon-afrochinatrade.webp" alt=""><span>AfroChina</span></div>
+                                <div><img src="images/apps/icon-duorecall.webp" alt=""><span>Duo Recall</span></div>
+                                <div><img src="images/apps/icon-ajosave.webp" alt=""><span>AjoSave</span></div>
+                                <div><img src="images/apps/icon-cfc-freight.webp" alt=""><span>Freight</span></div>
+                                <div><img src="images/apps/icon-cfc-wallet.webp" alt=""><span>Wallet</span></div>
+                            </div>
+                            <img class="screen" data-name="ins" src="images/apps/insightory-overview.webp" alt="">
+                            <img class="screen" data-name="act" src="images/apps/afrochinatrade-home.webp" alt="">
+                            <img class="screen" data-name="duo" src="images/apps/duorecall.webp" alt="">
+                            <img class="screen" data-name="ajo" src="images/apps/ajosave.webp" alt="">
+                            <img class="screen" data-name="frt" src="images/apps/cfc-freight.webp" alt="">
+                            <img class="screen" data-name="wal" src="images/apps/cfc-wallet.webp" alt="">
+                            <div class="screen chat" data-name="chat">
+                                <p class="chat-to">Nelson</p>
+                                <p class="msg">That's the tour. Thanks for scrolling all the way.</p>
+                                <p class="msg">What are you building?</p>
+                                <p class="chat-box">Your message</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="phone-back">
+                        <div class="lens"><i></i><i></i><i></i></div>
+                        <p>Nelson</p>
+                    </div>
+                </div>
+            </div>
+
+            <section class="beat opener" data-screen="lock" data-bg="soft" data-tint="#8b5cf6" data-halo="0" data-pose="3.6 -14 6 4 1">
+                <div class="copy">
+                    <h1><span>Nelson</span> <span>Otika</span></h1>
+                    <p>I build mobile apps in Lagos. Scroll, and my phone will do the talking.</p>
+                </div>
+            </section>
+
+            <section class="beat right" data-screen="home" data-enter="unlock" data-bg="soft" data-tint="#8b5cf6" data-pose="-22 16 4 0 1.04">
+                <div class="copy">
+                    <h2>These are the apps I've worked on.</h2>
+                    <p>Some are mine, some are for clients. I work mostly in React Native and TypeScript. Here's a quick look at all six.</p>
+                </div>
+            </section>
+
+            <section class="beat" id="insightory" data-screen="ins" data-enter="open" data-bg="plain" data-tint="#7c6ff5" data-pose="22 -10 2 0 1.1">
+                <div class="copy">
+                    <h2>Insightory</h2>
+                    <p>Stock control for small shops. It shows what's in, what's low, and what has to sell before it expires.</p>
+                    <p class="links"><a href="projects/insightory.html">See how Insightory started</a></p>
+                </div>
+            </section>
+
+            <section class="beat right" id="afrochinatrade" data-screen="act" data-enter="switch" data-bg="soft" data-tint="#c0263a" data-pose="-22 14 3 -2 1.1">
+                <div class="copy">
+                    <h2>AfroChina&shy;Trade</h2>
+                    <p>A client's app that connects Nigerian businesses with suppliers in China. I worked on the catalogue, supplier listings and enquiries.</p>
+                    <p class="links"><a href="projects/afrochinatrade.html">See the AfroChinaTrade story</a></p>
+                </div>
+            </section>
+
+            <section class="beat" id="duorecall" data-screen="duo" data-enter="switch" data-bg="plain" data-tint="#7ed937" data-pose="22 -14 4 3 1.1">
+                <div class="copy">
+                    <h2>Duo Recall</h2>
+                    <p>I've always been terrible at memorising things, so I made a flashcard app that makes me answer before it shows me.</p>
+                    <p class="links"><a href="projects/duorecall.html">See why I made Duo Recall</a></p>
+                </div>
+            </section>
+
+            <section class="beat right" id="ajosave" data-screen="ajo" data-enter="switch" data-bg="soft" data-tint="#3b82f6" data-pose="-22 16 3 -3 1.1">
+                <div class="copy">
+                    <h2>AjoSave</h2>
+                    <p>The way Nigerians have always saved together, on a phone. Built with a team at Codefest Africa 2025.</p>
+                    <p class="links"><a href="projects/ajosave.html">See how AjoSave works</a></p>
+                </div>
+            </section>
+
+            <section class="beat" id="cfc-freight" data-screen="frt" data-enter="switch" data-bg="plain" data-tint="#c81e3c" data-pose="22 -14 3 2 1.1">
+                <div class="copy">
+                    <h2>CFC Freight</h2>
+                    <p>A customs clearing app that already worked. I was hired to redesign everything people see and touch.</p>
+                    <p class="links"><a href="projects/cfc-freight.html">See CFC Freight before and after</a></p>
+                </div>
+            </section>
+
+            <section class="beat right" id="cfc-wallet" data-screen="wal" data-enter="switch" data-bg="soft" data-tint="#1e3a8a" data-pose="-22 12 3 -2 1.1">
+                <div class="copy">
+                    <h2>CFC Wallet</h2>
+                    <p>Airtime, data and bills in one place. The same client asked me to redesign this one too.</p>
+                    <p class="links"><a href="projects/cfc-wallet.html">See CFC Wallet before and after</a></p>
+                </div>
+            </section>
+
+            <section class="beat" id="pick" data-screen="home" data-enter="close" data-bg="bold" data-tint="#a78bfa" data-pose="22 -12 4 0 1.04">
+                <div class="copy">
+                    <h2>Want a closer look?</h2>
+                    <p>Pick one for its full story, or keep scrolling.</p>
+                    <ul class="pick">
+                        <li><a href="projects/insightory.html"><img src="images/apps/icon-insightory.webp" alt="">Insightory</a></li>
+                        <li><a href="projects/afrochinatrade.html"><img src="images/apps/icon-afrochinatrade.webp" alt="">AfroChinaTrade</a></li>
+                        <li><a href="projects/duorecall.html"><img src="images/apps/icon-duorecall.webp" alt="">Duo Recall</a></li>
+                        <li><a href="projects/ajosave.html"><img src="images/apps/icon-ajosave.webp" alt="">AjoSave</a></li>
+                        <li><a href="projects/cfc-freight.html"><img src="images/apps/icon-cfc-freight.webp" alt="">CFC Freight</a></li>
+                        <li><a href="projects/cfc-wallet.html"><img src="images/apps/icon-cfc-wallet.webp" alt="">CFC Wallet</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="beat right" id="security" data-screen="home" data-bg="night" data-tint="#2e1065" data-pose="-22 196 4 -3 1.1">
+                <div class="copy">
+                    <h2>Then I saw the other side.</h2>
+                    <p>I spent my 2026 service year in pre-sales at 13th Avril Technologies. I studied RidgeBot, a platform that tests systems by attacking them automatically, then helped pitch it to enterprise clients.</p>
+                </div>
+            </section>
+
+            <section class="beat" data-screen="home" data-bg="night" data-tint="#0e4a5c" data-pose="22 158 -4 6 1.1">
+                <div class="copy">
+                    <h2>It changed what I want to build.</h2>
+                    <p>I'm working towards mobile apps that are hard to break into. First up is a security review of one of my own projects, file by file.</p>
+                </div>
+            </section>
+
+            <section class="beat right last" id="contact" data-screen="chat" data-bg="soft" data-tint="#8b5cf6" data-pose="-22 372 3 -3 1.1">
+                <div class="copy">
+                    <h2>Your turn.</h2>
+                    <p>I'm looking for a mobile or junior developer role, in Lagos or remote.</p>
+                    <p class="email"><a href="mailto:otikanelson29@gmail.com">otikanelson29@gmail.com</a></p>
+                    <p class="links"><a href="https://www.linkedin.com/in/otika-somtochukwu-0318622b2/">LinkedIn</a> <a href="https://github.com/otikanelson">GitHub</a> <a href="https://drive.google.com/drive/folders/1_PRJsUyyVbCnhK2Y_D75CgdQ4Yf0Y7KM">Résumé</a></p>
+                </div>
+            </section>
         </div>
-    </div>
-    <style>
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-        body.loaded #loading-screen {
-            opacity: 0;
-            visibility: hidden;
-        }
-    </style>
-    
-    <!-- Navigation -->
-    <nav class="navbar">
-        <ul class="nav-menu">
-            <li><a href="#hero" class="nav-link active">Home</a></li>
-            <li><a href="#mobile-portfolio" class="nav-link">Work</a></li>
-            <li><a href="#about" class="nav-link">About</a></li>
-            <li><a href="#contact" class="nav-link">Contact</a></li>
-            <li><a href="https://drive.google.com/drive/folders/1_PRJsUyyVbCnhK2Y_D75CgdQ4Yf0Y7KM"
-                class="nav-link nav-resume" target="_blank" rel="noopener">Resume <i class="fas fa-download"></i></a></li>
-        </ul>
-    </nav>
 
-    <!-- Scroll Progress Indicator -->
-    <div class="scroll-progress-indicator">
-        <div class="scroll-progress-bar" id="scrollProgressBar"></div>
-    </div>
-
-    <!-- Theme Toggle Button -->
-    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-        <i class="fas fa-sun"></i>
-        <i class="fas fa-moon"></i>
-    </button>
-
-    <button class="menu-toggle" id="menuToggle">
-        <i class="fas fa-bars"></i>
-    </button>
-
-    <!-- Component containers -->
-    <div id="mobile-sidebar"></div>
-    <div id="hero"></div>
-    <div id="passion-building"></div>
-    <div id="mobile-portfolio"></div>
-    <div id="web-portfolio"></div>
-    <div id="desktop-portfolio"></div>
-    <div id="skills"></div>
-    <div id="about"></div>
-    <div id="contact"></div>
-    <div id="footer"></div>
-
-    <!-- Load components first -->
-    <script src="js/loader.js"></script>
-
-    <!-- Theme Toggle -->
-    <script src="js/theme-toggle.js"></script>
-
-    <!-- Main JavaScript -->
-    <script type="module" src="js/main.js"></script>
-
-    <!-- Inline scripts for project data and interactions -->
-    <script>
-        // Wait for components to load before initializing
-        window.addEventListener('componentsLoaded', function () {
-            initializePortfolio();
-            initMobileMenu();
-        });
-
-        // ─── MOBILE NAVIGATION LOGIC ──────────────────────────────────────
-        function initMobileMenu() {
-            const menuToggle = document.getElementById('menuToggle');
-            if (!menuToggle) return;
-
-            menuToggle.addEventListener('click', (e) => {
-                e.stopPropagation();
-
-                const sidebar = document.querySelector('.mobile-sidebar') || document.getElementById('mobileSidebar');
-                const overlay = document.querySelector('.sidebar-overlay') || document.getElementById('sidebarOverlay');
-
-                if (!sidebar) return;
-
-                const isOpen = sidebar.classList.contains('active') || sidebar.classList.contains('open');
-
-                if (isOpen) {
-                    sidebar.classList.remove('active', 'open');
-                    sidebar.style.right = '-320px';
-                    if (overlay) {
-                        overlay.classList.remove('active', 'open');
-                        overlay.style.opacity = '0';
-                        overlay.style.visibility = 'hidden';
-                    }
-                    menuToggle.classList.remove('active', 'open');
-                    document.body.style.overflow = '';
-                } else {
-                    sidebar.classList.add('active', 'open');
-                    sidebar.style.right = '0px';
-                    if (overlay) {
-                        overlay.classList.add('active', 'open');
-                        overlay.style.opacity = '1';
-                        overlay.style.visibility = 'visible';
-                    }
-                    menuToggle.classList.add('active', 'open');
-                    document.body.style.overflow = 'hidden';
-                }
-            });
-
-            document.addEventListener('click', (e) => {
-                const sidebar = document.querySelector('.mobile-sidebar') || document.getElementById('mobileSidebar');
-                const overlay = document.querySelector('.sidebar-overlay') || document.getElementById('sidebarOverlay');
-
-                if (!sidebar) return;
-
-                if (e.target.closest('.sidebar-overlay') || e.target.closest('#sidebarOverlay') || e.target.closest('.mobile-nav-link')) {
-                    sidebar.classList.remove('active', 'open');
-                    sidebar.style.right = '-320px';
-                    if (overlay) {
-                        overlay.classList.remove('active', 'open');
-                        overlay.style.opacity = '0';
-                        overlay.style.visibility = 'hidden';
-                    }
-                    menuToggle.classList.remove('active', 'open');
-                    document.body.style.overflow = '';
-                }
-            });
-        }
-
-        function initializePortfolio() {
-            
-            // ─── PROJECT DATA ────────────────────────────────────────────
-            const PROJECTS = {
-                duorecall: {
-                    name: 'DUO Recall',
-                    subtitle: 'Flashcard Learning — Spaced Repetition',
-                    description: 'I\'ve always been terrible at memorizing things—dates, formulas, vocabulary. Traditional study methods felt like punishment. DUO Recall was born from that frustration. I built a flashcard app that makes use of duolingo\'s gamified concepts to train memorization. Create custom decks, import from CSV, flip cards, track progress—all stored locally so your data stays yours.',
-                    rating: '5.0', downloads: '12', category: 'Education',
-                    tags: ['React Native', 'Expo', 'AsyncStorage', 'TypeScript'],
-                    github: 'https://duorecall.vercel.app/',
-                    apk: 'https://drive.google.com/file/d/1C0Bod4CrO2ppkKc9EBZsSmCKYLP_mFHp/view?usp=sharing    ',
-                    icon: 'images/Recall Logo.png',
-                    screenshots: ['images/DuoRecall_1.jpeg', 'images/DuoRecall_2.jpeg', 'images/DuoRecall_3.jpeg', 'images/DuoRecall_4.jpeg', 'images/DuoRecall_5.jpeg', 'images/DuoRecall_6.jpeg', 'images/DuoRecall_7.jpeg'],
-                    isClient: false
-                },
-                ajosave: {
-                    name: 'AjoSave',
-                    subtitle: 'Cooperative Savings — Mobile App',
-                    description: 'In Nigeria, people save together as a community—Ajo, Esusu, Adashe. It\'s communal, it\'s trusted, but it all goes as far as the next person\'s Integrity. AjoSave brings that tradition into the digital age without losing its soul. Automated cycles, transparent ledgers, smart payouts—all designed for traders, artisans, and students who need financial tools that understand their reality. I, along with a team of developers and a product manager, Built Ajosave for Codefest Africa 2025, this app proves that the best innovation doesn\'t replace culture—it honors it.',
-                    rating: '5.0', downloads: '12', category: 'Finance',
-                    tags: ['React Native', 'Expo', 'TypeScript', 'Fintech'],
-                    github: 'https://github.com/otikanelson/Ajosave',
-                    apk: 'https://drive.google.com/uc?export=download&id=1xSTyMBNdsgYiPUzAmjxscyUS477lXJ5o',
-                    icon: 'images/Ajosave Logo.png',
-                    screenshots: ['images/AjoMobile_1.jpeg', 'images/AjoMobile_2.jpeg', 'images/AjoMobile_3.jpeg', 'images/AjoMobile_4.jpeg', 'images/AjoMobile_5.jpeg', 'images/AjoMobile_6.jpeg', 'images/AjoMobile_7.jpeg'],
-                    isClient: false
-                },
-                insightory: {
-                    name: 'INSIGHTORY',
-                    subtitle: 'Predictive Inventory Management',
-                    description: 'An original Idea by a research student excecuted by me. Using TensorFlow and LSTM models, I built an Inventory Management platform that predicts demand before it happens. Real-time analytics, smart forecasting—all in a mobile app small businesses can actually afford and understand. Machine learning isn\'t just for tech giants anymore, It can be used by local store managers.',
-                    rating: '5.0', downloads: '12', category: 'Business',
-                    tags: ['React Native', 'TensorFlow', 'Node.js', 'ML'],
-                    github: 'https://github.com/otikanelson/Insightory',
-                    apk: 'https://play.google.com/store/apps/details?id=com.son_the_nel.Inventory',
-                    icon: 'images/Insightory Logo.png',
-                    screenshots: ['images/Insightory_1.jpeg', 'images/Insightory_2.jpeg', 'images/Insightory_3.jpeg', 'images/Insightory_4.jpeg', 'images/Insightory_5.jpeg', 'images/Insightory_6.jpeg'],
-                    isClient: true
-                },
-                CFCFreight: {
-                    name: 'CFC Freight',
-                    subtitle: 'A freight and logistics management mobile application',
-                    description: 'CFC Freight is an app that connects shippers, carriers, and forwarders in real time. Automate quotes, track shipments, upload documents, monitor fleets. I was given the source code of the application and was paid to redesign it\'s entire frontend.',
-                    rating: '5.0', downloads: '12', category: 'Utility',
-                    tags: ['React Native', 'Typescript'],
-                    github: 'https://github.com/otikanelson/CFC freight',
-                    icon: 'images/CFC Freight Logo.jpeg',
-                    screenshots: ['images/CFC Freight_1.jpeg', 'images/CFC Freight_2.jpeg', 'images/CFC Freight_3.jpeg', 'images/CFC Freight_4.jpeg'],
-                    isClient: true
-                },
-                afrochinatrade: {
-                    name: 'AFROCHINATRADE',
-                    subtitle: 'International Trade Platform',
-                    description: 'I built AfroChinaTrade for a supplier organization to help open doors. A multi-tenant SaaS platform connecting African businesses directly to Chinese suppliers. Supplier listings, marketplace interactions, secure authentication, procurement workflows—all powered by Node.js and React Native. It\'s not just a platform; it\'s an equalizer. When small businesses can compete globally, everyone wins. Published on Google Play',
-                    rating: '5.0', downloads: '12', category: 'Business',
-                    tags: ['React Native', 'Node.js', 'Express', 'SaaS'],
-                    github: 'https://github.com/otikanelson/AfroChinaTrade',
-                    apk: 'https://play.google.com/store/apps/details?id=com.afrochinatrade_mobile.act_mobile',
-                    appStore: 'https://apps.apple.com/us/app/afrochinatrade/id6794323826',
-                    icon: 'images/AfroChinaTrade Logo.png',
-                    screenshots: ['images/AfroChinaTrade_1.jpeg', 'images/AfroChinaTrade_2.jpeg', 'images/AfroChinaTrade_3.jpeg', 'images/AfroChinaTrade_4.jpeg', 'images/AfroChinaTrade_5.jpeg', 'images/AfroChinaTrade_6.jpeg', 'images/AfroChinaTrade_7.jpeg', 'images/AfroChinaTrade_8.jpeg'],
-                    isClient: true
-                },
-                cfcwallet: {
-                    name: 'CFC Wallet',
-                    subtitle: 'Fintech Mobile Application',
-                    description: 'CFC Wallet is a fintech app for airtime, data, and utility payments in Nigeria. I was given the source code and was paid to redesign its entire frontend.',
-                    rating: '5.0', downloads: '12', category: 'Finance',
-                    tags: ['React Native', 'Expo', 'Payment Gateway', 'Fintech'],
-                    github: 'https://github.com/otikanelson/Wallet-App',
-                    apk: 'https://play.google.com/store/apps/details?id=com.cfc.walletapp',
-                    icon: 'images/CFC Logo.jpeg',
-                    screenshots: ['images/CFC wallet_1.jpeg', 'images/CFC wallet_2.jpeg', 'images/CFC wallet_3.jpeg', 'images/CFC wallet_4.jpeg', 'images/CFC wallet_5.jpeg', 'images/CFC wallet_6.jpeg'],
-                    isClient: true
-                }
-            };
-
-            function populatePanel(panel, projectId) {
-                const p = PROJECTS[projectId];
-                if (!p) return;
-                panel.querySelector('.detail-icon').src = p.icon;
-                panel.querySelector('.detail-icon').alt = p.name;
-                
-                // Add project name with client label if applicable
-                const detailNameEl = panel.querySelector('.detail-name');
-                if (p.isClient) {
-                    detailNameEl.innerHTML = `${p.name} <span class="client-label">(Client)</span>`;
-                } else {
-                    detailNameEl.textContent = p.name;
-                }
-                
-                panel.querySelector('.detail-subtitle').textContent = p.subtitle;
-                panel.querySelector('.d-rating').textContent = p.rating;
-                panel.querySelector('.d-downloads').textContent = p.downloads;
-                panel.querySelector('.d-category').textContent = p.category;
-                panel.querySelector('.detail-description').textContent = p.description;
-                
-                // Update case study link - use lowercase for file names
-                const caseStudyBtn = panel.querySelector('.detail-case-study');
-                if (caseStudyBtn) {
-                    let fileName = projectId.toLowerCase().replace(/\s+/g, '-');
-                    // Handle special cases for CFC projects
-                    if (projectId === 'CFCFreight') fileName = 'cfc-freight';
-                    if (projectId === 'cfcwallet') fileName = 'cfc-wallet';
-                    caseStudyBtn.href = `/case-studies/${fileName}.html`;
-                }
-                
-                // Update Play Store button
-                const playStoreBtn = panel.querySelector('.detail-playstore-btn');
-                if (playStoreBtn) {
-                    if (p.apk && p.apk.includes('play.google.com')) {
-                        playStoreBtn.href = p.apk;
-                        playStoreBtn.style.display = 'inline-flex';
-                    } else {
-                        playStoreBtn.style.display = 'none';
-                    }
-                }
-                
-                // Update App Store button
-                const appStoreBtn = panel.querySelector('.detail-appstore-btn');
-                if (appStoreBtn) {
-                    if (p.appStore) {
-                        appStoreBtn.href = p.appStore;
-                        appStoreBtn.style.display = 'inline-flex';
-                    } else {
-                        appStoreBtn.style.display = 'none';
-                    }
-                }
-                
-                panel.querySelector('.detail-tags').innerHTML =
-                    p.tags.map(t => `<span class="app-tag">${t}</span>`).join('');
-                panel.querySelector('.screenshots-strip').innerHTML =
-                    p.screenshots.map(src =>
-                        `<img class="screenshot-img" src="${src}" alt="${p.name}" loading="lazy">`
-                    ).join('');
-
-                const dlBtn = panel.querySelector('.detail-download-btn');
-                if (p.apk) {
-                    dlBtn.style.display = 'inline-flex';
-                    dlBtn.dataset.apk = p.apk;
-                    dlBtn.dataset.name = p.name;
-                    if (p.apk.includes('play.google.com')) {
-                        dlBtn.innerHTML = '<i class="fab fa-google-play"></i> View on Play Store';
-                    } else {
-                        dlBtn.innerHTML = '<i class="fas fa-download"></i> Download APK';
-                    }
-                } else {
-                    dlBtn.style.display = 'none';
-                }
-            }
-
-            // ─── CERTIFICATIONS ─────────────────────────────────────────
-            const certImages = [
-                { src: 'images/certifications/Cisco.webp', title: 'Cisco — Introduction to Cybersecurity' },
-                { src: 'images/certifications/Cisco (2).webp', title: 'Cisco — Networking Basics' },
-                { src: 'images/certifications/Cisco (3).webp', title: 'Cisco — Network Technician' },
-                { src: 'images/certifications/Cisco (4).webp', title: 'Cisco — Networking Devices & Initial Config' },
-                { src: 'images/certifications/Bsc.png', title: 'BSc Software Engineering — Babcock University' },
-                { src: 'images/certifications/CPN.png', title: 'CPN — Computer Professionals (Nigeria)' },
-                { src: 'images/certifications/New Horizon.png', title: 'New Horizons — IT Training' },
-                { src: 'images/certifications/NIIT.png', title: 'NIIT — Mobile App Development' },
-            ];
-            for (let i = certImages.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [certImages[i], certImages[j]] = [certImages[j], certImages[i]];
-            }
-            const certsGrid = document.getElementById('certsGrid');
-            if (certsGrid) {
-                certsGrid.innerHTML = '';
-                certImages.forEach(({ src, title }, index) => {
-                    const card = document.createElement('div');
-                    card.className = 'cert-card';
-                    card.innerHTML = `
-                        <img src="${src}" alt="${title}" class="cert-img" loading="lazy">
-                        <span class="cert-title">${title}</span>
-                    `;
-                    card.addEventListener('click', () => {
-                        const certSrcs = certImages.map(c => c.src);
-                        openLightbox(certSrcs, index);
-                    });
-                    certsGrid.appendChild(card);
-                });
-            }
-
-            // ─── APK MODAL ───────────────────────────────────────────────
-            const modal = document.getElementById('apkModal');
-            if (modal) {
-                const confirmBtn = modal.querySelector('.apk-confirm-btn');
-                const cancelBtn = modal.querySelector('.apk-cancel-btn');
-
-                function openApkModal(apkHref, appName) {
-                    confirmBtn.href = apkHref;
-                    confirmBtn.dataset.downloadUrl = apkHref;
-                    modal.classList.add('visible');
-                    document.body.style.overflow = 'hidden';
-                }
-
-                function closeApkModal() {
-                    modal.classList.remove('visible');
-                    document.body.style.overflow = '';
-                }
-
-                cancelBtn.addEventListener('click', closeApkModal);
-                confirmBtn.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    const downloadUrl = confirmBtn.dataset.downloadUrl || confirmBtn.href;
-                    if (downloadUrl && downloadUrl !== '#' && downloadUrl !== window.location.href + '#') {
-                        window.open(downloadUrl, '_blank', 'noopener,noreferrer');
-                        setTimeout(closeApkModal, 300);
-                    }
-                });
-                modal.addEventListener('click', e => { if (e.target === modal) closeApkModal(); });
-                document.addEventListener('keydown', e => { if (e.key === 'Escape') closeApkModal(); });
-
-                const mobileRowEl = document.querySelector('.mobile-row');
-                if (mobileRowEl) {
-                    mobileRowEl.addEventListener('click', e => {
-                        const btn = e.target.closest('.detail-download-btn');
-                        if (!btn) return;
-                        e.preventDefault();
-                        const apkUrl = btn.dataset.apk;
-                        if (apkUrl && apkUrl.includes('play.google.com')) {
-                            window.open(apkUrl, '_blank', 'noopener,noreferrer');
-                        } else {
-                            openApkModal(apkUrl, btn.dataset.name);
-                        }
-                    });
-                }
-            }
-
-            // ─── MOBILE ROW — hover-driven + double-click to lock ───────────────────────────────
-            const mobileRow = document.querySelector('.mobile-row');
-            if (mobileRow) {
-                const panel = mobileRow.querySelector('.project-detail-panel');
-                const tiles = mobileRow.querySelectorAll('.app-tile:not(.view-more-tile)');
-                let leaveTimer = null;
-                let isLocked = false;
-
-                tiles.forEach(tile => {
-                    tile.dataset.hasListener = 'true';
-                    
-                    // Hover to expand
-                    tile.addEventListener('mouseenter', () => {
-                        if (isLocked) return; // Don't trigger on hover if locked
-                        
-                        clearTimeout(leaveTimer);
-                        tiles.forEach(t => t.classList.remove('is-focused'));
-                        tile.classList.add('is-focused');
-                        mobileRow.classList.add('tile-focused');
-                        populatePanel(panel, tile.dataset.project);
-                    });
-
-                    // Double-click to lock/unlock
-                    tile.addEventListener('dblclick', (e) => {
-                        e.preventDefault();
-                        
-                        if (isLocked && tile.classList.contains('is-focused')) {
-                            // Unlock if double-clicking the same locked tile
-                            isLocked = false;
-                            mobileRow.classList.remove('locked');
-                        } else if (tile.classList.contains('is-focused')) {
-                            // Lock the currently focused tile
-                            isLocked = true;
-                            mobileRow.classList.add('locked');
-                        } else {
-                            // Focus and lock if not currently focused
-                            tiles.forEach(t => t.classList.remove('is-focused'));
-                            tile.classList.add('is-focused');
-                            mobileRow.classList.add('tile-focused', 'locked');
-                            populatePanel(panel, tile.dataset.project);
-                            isLocked = true;
-                        }
-                    });
-                });
-
-                // Mouse leave behavior - only collapse if not locked
-                mobileRow.addEventListener('mouseleave', () => {
-                    if (isLocked) return; // Don't collapse if locked
-                    
-                    leaveTimer = setTimeout(() => {
-                        tiles.forEach(t => t.classList.remove('is-focused'));
-                        mobileRow.classList.remove('tile-focused');
-                    }, 300);
-                });
-
-                mobileRow.addEventListener('mouseenter', () => {
-                    clearTimeout(leaveTimer);
-                });
-            }
-
-            // ─── IMAGE LIGHTBOX ──────────────────────────────────────────
-            const lightboxOverlay = document.getElementById('imageLightbox');
-            if (lightboxOverlay) {
-                const lightboxImage = lightboxOverlay.querySelector('.lightbox-image');
-                const lightboxPrev = lightboxOverlay.querySelector('.lightbox-prev');
-                const lightboxNext = lightboxOverlay.querySelector('.lightbox-next');
-                let currentImageIndex = 0;
-                let currentProjectImages = [];
-
-                function openLightbox(images, index) {
-                    currentProjectImages = images;
-                    currentImageIndex = index;
-                    lightboxImage.src = images[index];
-                    lightboxOverlay.classList.add('visible');
-                    document.body.style.overflow = 'hidden';
-                }
-
-                function closeLightbox() {
-                    lightboxOverlay.classList.remove('visible');
-                    document.body.style.overflow = '';
-                }
-
-                function showImage(index) {
-                    if (index < 0) {
-                        currentImageIndex = currentProjectImages.length - 1;
-                    } else if (index >= currentProjectImages.length) {
-                        currentImageIndex = 0;
-                    } else {
-                        currentImageIndex = index;
-                    }
-                    lightboxImage.src = currentProjectImages[currentImageIndex];
-                }
-
-                lightboxPrev.addEventListener('click', () => showImage(currentImageIndex - 1));
-                lightboxNext.addEventListener('click', () => showImage(currentImageIndex + 1));
-                lightboxOverlay.addEventListener('click', (e) => {
-                    if (e.target === lightboxOverlay) closeLightbox();
-                });
-                document.addEventListener('keydown', (e) => {
-                    if (!lightboxOverlay.classList.contains('visible')) return;
-                    if (e.key === 'Escape') closeLightbox();
-                    if (e.key === 'ArrowLeft') showImage(currentImageIndex - 1);
-                    if (e.key === 'ArrowRight') showImage(currentImageIndex + 1);
-                });
-
-                document.addEventListener('click', (e) => {
-                    const screenshotImg = e.target.closest('.screenshot-img');
-                    if (!screenshotImg) return;
-
-                    const panel = screenshotImg.closest('.project-detail-panel');
-                    const allScreenshots = panel.querySelectorAll('.screenshot-img');
-                    const images = Array.from(allScreenshots).map(img => img.src);
-                    const index = Array.from(allScreenshots).indexOf(screenshotImg);
-
-                    openLightbox(images, index);
-                });
-
-                window.openLightbox = openLightbox;
-            }
-
-            // ─── CONTACT FORM (EmailJS) ──────────────────────────────────
-            (function () {
-                emailjs.init('YOUR_PUBLIC_KEY');
-            })();
-
-            const contactForm = document.getElementById('contactForm');
-            if (contactForm) {
-                contactForm.addEventListener('submit', function (e) {
-                    e.preventDefault();
-                    const btn = document.getElementById('submitBtn');
-                    const status = document.getElementById('formStatus');
-                    btn.disabled = true;
-                    btn.innerHTML = 'Sending… <i class="fas fa-spinner fa-spin"></i>';
-                    status.textContent = '';
-                    status.className = 'form-status';
-
-                    emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', {
-                        from_name: document.getElementById('from_name').value,
-                        from_email: document.getElementById('from_email').value,
-                        subject: document.getElementById('subject').value,
-                        message: document.getElementById('message').value,
-                    }).then(() => {
-                        status.textContent = 'Message sent! I\'ll get back to you soon.';
-                        status.className = 'form-status success';
-                        this.reset();
-                        btn.disabled = false;
-                        btn.innerHTML = 'Send Message <i class="fas fa-paper-plane"></i>';
-                    }).catch(() => {
-                        status.textContent = 'Something went wrong. Please email me directly.';
-                        status.className = 'form-status error';
-                        btn.disabled = false;
-                        btn.innerHTML = 'Send Message <i class="fas fa-paper-plane"></i>';
-                    });
-                });
-            }
-
-            // ─── WEB TILE CAROUSELS ──────────────────────────────────────
-            const webTiles = document.querySelectorAll('.web-stage .web-tile');
-
-            webTiles.forEach(tile => {
-                const preview = tile.querySelector('.web-tile-preview');
-                if (!preview) return;
-                const slides = preview.querySelectorAll('.web-carousel-slide');
-                const dotsContainer = preview.querySelector('.web-carousel-dots');
-
-                if (slides.length <= 1) return;
-
-                let currentSlide = 0;
-                let autoplayInterval = null;
-
-                dotsContainer.innerHTML = '';
-                slides.forEach((_, index) => {
-                    const dot = document.createElement('div');
-                    dot.className = 'web-carousel-dot';
-                    if (index === 0) dot.classList.add('active');
-                    dot.addEventListener('click', (e) => {
-                        e.stopPropagation();
-                        goToSlide(index);
-                    });
-                    dotsContainer.appendChild(dot);
-                });
-
-                const dots = dotsContainer.querySelectorAll('.web-carousel-dot');
-
-                function goToSlide(index) {
-                    slides[currentSlide].classList.remove('active');
-                    if (dots[currentSlide]) dots[currentSlide].classList.remove('active');
-
-                    currentSlide = index;
-
-                    slides[currentSlide].classList.add('active');
-                    if (dots[currentSlide]) dots[currentSlide].classList.add('active');
-                }
-
-                function nextSlide() {
-                    const next = (currentSlide + 1) % slides.length;
-                    goToSlide(next);
-                }
-
-                function startAutoplay() {
-                    if (autoplayInterval) clearInterval(autoplayInterval);
-                    autoplayInterval = setInterval(nextSlide, 3000);
-                }
-
-                function stopAutoplay() {
-                    clearInterval(autoplayInterval);
-                    autoplayInterval = null;
-                    goToSlide(0);
-                }
-
-                tile.startCarousel = startAutoplay;
-                tile.stopCarousel = stopAutoplay;
-            });
-
-            // ─── WEB CARD INTERACTION ────────────────────────────────────
-            function updateActiveWebCard(activeTile) {
-                webTiles.forEach(t => {
-                    if (t === activeTile) {
-                        t.classList.add('active');
-                        if (typeof t.startCarousel === 'function') {
-                            t.startCarousel();
-                        }
-                    } else {
-                        t.classList.remove('active');
-                        if (typeof t.stopCarousel === 'function') {
-                            t.stopCarousel();
-                        }
-                    }
-                });
-            }
-
-            const initialActive = document.querySelector('.web-stage .web-tile.active');
-            if (initialActive && typeof initialActive.startCarousel === 'function') {
-                initialActive.startCarousel();
-            }
-
-            webTiles.forEach(tile => {
-                tile.addEventListener('mouseenter', () => {
-                    updateActiveWebCard(tile);
-                });
-            });
-
-            // ─── DESKTOP CAROUSEL ────────────────────────────────────────
-            (function () {
-                const carousel = document.querySelector('.desktop-carousel');
-                if (!carousel) return;
-
-                const slides = carousel.querySelectorAll('.carousel-slide');
-                const dotsContainer = carousel.querySelector('.carousel-dots');
-                const prevBtn = carousel.querySelector('.prev-btn');
-                const nextBtn = carousel.querySelector('.next-btn');
-
-                let currentSlide = 0;
-                let autoplayInterval;
-
-                dotsContainer.innerHTML = '';
-                slides.forEach((_, index) => {
-                    const dot = document.createElement('div');
-                    dot.className = 'carousel-dot';
-                    if (index === 0) dot.classList.add('active');
-                    dot.addEventListener('click', () => goToSlide(index));
-                    dotsContainer.appendChild(dot);
-                });
-
-                const dots = dotsContainer.querySelectorAll('.carousel-dot');
-
-                function goToSlide(index) {
-                    slides[currentSlide].classList.remove('active');
-                    dots[currentSlide].classList.remove('active');
-
-                    currentSlide = index;
-
-                    slides[currentSlide].classList.add('active');
-                    dots[currentSlide].classList.add('active');
-
-                    resetAutoplay();
-                }
-
-                function nextSlide() {
-                    const next = (currentSlide + 1) % slides.length;
-                    goToSlide(next);
-                }
-
-                function prevSlide() {
-                    const prev = (currentSlide - 1 + slides.length) % slides.length;
-                    goToSlide(prev);
-                }
-
-                function startAutoplay() {
-                    autoplayInterval = setInterval(nextSlide, 4000);
-                }
-
-                function stopAutoplay() {
-                    clearInterval(autoplayInterval);
-                }
-
-                function resetAutoplay() {
-                    stopAutoplay();
-                    startAutoplay();
-                }
-
-                if (nextBtn) nextBtn.addEventListener('click', nextSlide);
-                if (prevBtn) prevBtn.addEventListener('click', prevSlide);
-
-                carousel.addEventListener('mouseenter', stopAutoplay);
-                carousel.addEventListener('mouseleave', startAutoplay);
-
-                document.addEventListener('keydown', (e) => {
-                    if (!carousel.matches(':hover')) return;
-                    if (e.key === 'ArrowLeft') prevSlide();
-                    if (e.key === 'ArrowRight') nextSlide();
-                });
-
-                startAutoplay();
-            })();
-        }
-
-        // Initialize immediately if components are already loaded
-        if (document.querySelector('#hero section')) {
-            initializePortfolio();
-            initMobileMenu();
-        }
-    </script>
+        <section class="details" id="details">
+            <h2>The same story, on paper</h2>
+            <p>I'm Otika Somto Nelson. I studied software engineering and I build mobile apps, with AI tools as a big part of how I work.</p>
+
+            <h3>Experience</h3>
+            <dl class="jobs">
+                <div><dt>Aug 2025 to now</dt><dd><b>Mobile Development Engineer, RavixTech</b>Building React Native and TypeScript features with a remote startup team.</dd></div>
+                <div><dt>2024 to now</dt><dd><b>Freelance software developer</b>Client and academic projects, including AfroChinaTrade.</dd></div>
+                <div><dt>Jan to Oct 2026</dt><dd><b>Pre-Sales IT Engineer (NYSC), 13th Avril Technologies</b>Researched RidgeBot, built the product presentations and joined the marketing team to pitch it.
+                    <details class="certs">
+                        <summary>Cisco partner certificates</summary>
+                        <p>Short modules and quizzes I completed on Cisco's partner site, to help the company keep its Cisco partnership.</p>
+                        <ul>
+                                <li><a href="images/certificates/cisco-aci-stage-2.webp"><img src="images/certificates/cisco-aci-stage-2.webp" width="1100" height="826" loading="lazy" alt="">ACI Pre-Sales, Stage 2</a></li>
+                                <li><a href="images/certificates/cisco-nexus-hyperfabric.webp"><img src="images/certificates/cisco-nexus-hyperfabric.webp" width="1100" height="826" loading="lazy" alt="">Nexus Hyperfabric Pre-Sales, Stage 1</a></li>
+                                <li><a href="images/certificates/cisco-vast.webp"><img src="images/certificates/cisco-vast.webp" width="1100" height="826" loading="lazy" alt="">Cisco + VAST Pre-Sales, Stage 1</a></li>
+                                <li><a href="images/certificates/cisco-networking-platform.webp"><img src="images/certificates/cisco-networking-platform.webp" width="1100" height="826" loading="lazy" alt="">Networking Platform Pre-Sales, Stage 1</a></li>
+                        </ul>
+                    </details></dd></div>
+                <div><dt>Feb to Jul 2024</dt><dd><b>Mobile Application Development Intern, NIIT Festac</b>Built native Android apps in Java.</dd></div>
+            </dl>
+
+            <h3>Education</h3>
+            <dl class="jobs">
+                <div><dt>2025</dt><dd><b>BSc Software Engineering, Babcock University</b>CGPA 3.74 out of 5.00, Second Class Upper.</dd></div>
+            </dl>
+        </section>
+
+        <section class="tools" id="tools">
+            <h2>Tools</h2>
+            <p>What I use most days is the main branch. Everything else forked off along the way.</p>
+            <div class="graph" id="graph">
+            <ul class="branch one">
+                <li data-branch="Most days"><span class="node"><img src="images/tools/react.svg" alt=""></span>React Native</li>
+                <li><span class="node"><img src="images/tools/expo.svg" alt=""></span>Expo</li>
+                <li><span class="node"><img src="images/tools/typescript.svg" alt=""></span>TypeScript</li>
+                <li><span class="node"><img src="images/tools/javascript.svg" alt=""></span>JavaScript</li>
+                <li><span class="node"><img src="images/tools/react.svg" alt=""></span>React</li>
+            </ul>
+            <ul class="branch two">
+                <li data-branch="Back end"><span class="node"><img src="images/tools/nodejs.svg" alt=""></span>Node.js</li>
+                <li><span class="node"><img src="images/tools/express.svg" alt=""></span>Express</li>
+                <li><span class="node"><img src="images/tools/mongodb.svg" alt=""></span>MongoDB</li>
+                <li><span class="node"><img src="images/tools/mysql.svg" alt=""></span>MySQL</li>
+                <li><span class="node">API</span>REST APIs</li>
+            </ul>
+            <ul class="branch three">
+                <li data-branch="Have used"><span class="node"><img src="images/tools/java.svg" alt=""></span>Java</li>
+                <li><span class="node"><img src="images/tools/android-studio.svg" alt=""></span>Android Studio</li>
+                <li><span class="node"><img src="images/tools/nextjs.svg" alt=""></span>Next.js</li>
+                <li><span class="node"><img src="images/tools/tailwind.svg" alt=""></span>Tailwind</li>
+                <li><span class="node"><img src="images/tools/git.svg" alt=""></span>Git</li>
+                <li><span class="node"><img src="images/tools/postman.svg" alt=""></span>Postman</li>
+            </ul>
+            </div>
+            <a class="more" href="other-work.html">See my web and desktop projects</a>
+        </section>
+    </main>
+
+    <footer class="foot">
+        <p>Nelson Otika, Lagos, Nigeria</p>
+        <p><a href="https://behance.net/somtootika">Graphic design on Behance</a></p>
+    </footer>
+
+    <img class="peek" id="peek" src="images/nelson-peek.webp" alt="">
+    <button class="play" id="play" type="button" hidden>Play it for me</button>
+
+    <script src="js/vendor/gsap.min.js" defer></script>
+    <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+    <script src="js/vendor/lenis.min.js" defer></script>
+    <script src="js/theme.js" defer></script>
+    <script src="js/story.js" defer></script>
+    <script src="js/peek.js" defer></script>
+    <script src="js/tools.js" defer></script>
 </body>
-
 </html>

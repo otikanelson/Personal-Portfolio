@@ -1,16 +1,12 @@
 {
   "name": "nelson-otika-portfolio",
-  "version": "1.0.0",
-  "description": "Nelson Otika - Mobile Development Engineer Portfolio",
+  "version": "2.0.0",
+  "description": "Nelson Otika's portfolio: one phone presents six apps as you scroll",
   "type": "module",
   "scripts": {
-    "build": "echo 'Static site - no build needed'"
+    "build": "node build.mjs",
+    "start": "npx serve ."
   },
-  "keywords": [
-    "portfolio",
-    "mobile-development",
-    "react-native"
-  ],
   "author": "Nelson Otika",
   "license": "MIT"
 }

@@ -1,0 +1,152 @@
+/* Home page and the other-work list. --bg, --ink and --tint are driven by js/story.js. */
+:root { --phone-h: min(74vh, 700px); --tint: #8b5cf6; }
+
+/* Scroll progress, in the site gradient */
+.progress { position: fixed; z-index: 11; inset: 0 0 auto; height: 4px; background: linear-gradient(90deg, var(--purple), #a78bfa, var(--cyan)); transform-origin: 0 0; transform: scaleX(0); }
+
+/* The show */
+.show { position: relative; }
+.stage { position: sticky; z-index: 2; top: 0; height: 100vh; height: 100svh; margin-bottom: -100vh; margin-bottom: -100svh; display: grid; place-items: center; perspective: 1500px; overflow: clip; pointer-events: none; }
+.stage > * { grid-area: 1 / 1; }
+.halo { width: calc(var(--phone-h) * .84); aspect-ratio: 1; border-radius: 50%; background: var(--tint); }
+.beat { position: relative; height: 175vh; }
+.beat.last { height: 130vh; }
+.copy { position: sticky; z-index: 3; top: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; justify-content: center; width: 50%; padding-inline: var(--gutter) 3vw; }
+.right .copy { margin-left: 50%; padding-inline: 3vw var(--gutter); }
+.copy h2 { font-size: clamp(44px, 6.4vw, 112px); margin-bottom: .32em; }
+.copy p { max-width: 30em; }
+.email { font-size: clamp(20px, 2.1vw, 32px); font-weight: 650; margin-top: .8em; }
+
+.opener .copy { z-index: 1; width: 100%; padding-inline: var(--gutter); }
+.opener h1 { display: flex; justify-content: space-between; font-size: 12.4vw; line-height: 1; }
+.opener h1 span { background: linear-gradient(100deg, var(--purple), var(--pink)); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .06em; }
+.opener h1 span + span { background-image: linear-gradient(100deg, var(--pink), var(--orange)); }
+.opener .copy > p { position: absolute; bottom: 9vh; left: var(--gutter); max-width: 17em; font-size: clamp(18px, 1.7vw, 26px); font-weight: 500; line-height: 1.35; }
+
+/* "Pick one" after all the apps have been shown */
+.pick { list-style: none; padding: 0; margin-top: 8px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 20px; max-width: 32em; }
+.pick a { display: flex; align-items: center; gap: 14px; padding: 9px 0; font-weight: 600; text-decoration: none; }
+.pick a:hover { text-decoration: underline; }
+.pick img { width: 48px; height: 48px; object-fit: cover; border-radius: 12px; background: #fff; transition: transform .25s; }
+.pick a:hover img { transform: scale(1.12) rotate(-4deg); }
+
+/* The phone. Stacked edges between the front and back faces give it real thickness. */
+.phone { position: relative; height: var(--phone-h); aspect-ratio: 9 / 19.4; transform-style: preserve-3d; will-change: transform; --r: calc(var(--phone-h) * .062); }
+.phone > * { position: absolute; inset: 0; border-radius: var(--r); }
+.phone-edge { background: #35334a; }
+.phone-edge:nth-child(1) { transform: translateZ(-10px); } .phone-edge:nth-child(2) { transform: translateZ(-6px); }
+.phone-edge:nth-child(3) { transform: translateZ(-2px); } .phone-edge:nth-child(4) { transform: translateZ(2px); }
+.phone-edge:nth-child(5) { transform: translateZ(6px); } .phone-edge:nth-child(6) { transform: translateZ(10px); }
+.phone::before, .phone::after { content: ""; position: absolute; top: var(--r); bottom: var(--r); width: 24px; background: #35334a; transform: rotateY(90deg); }
+.phone::before { left: -12px; } .phone::after { right: -12px; }
+.phone-front { background: #05050a; padding: calc(var(--phone-h) * .012); transform: translateZ(12px); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.phone-back { background: linear-gradient(135deg, var(--purple), var(--violet) 50%, var(--cyan)); transform: rotateY(180deg) translateZ(12px); backface-visibility: hidden; -webkit-backface-visibility: hidden; display: grid; place-items: center; box-shadow: inset 0 0 0 3px #35334a; color: #fff; }
+.phone-back p { font: 850 calc(var(--phone-h) * .1)/1 Anybody, sans-serif; font-stretch: 70%; }
+.lens { position: absolute; top: 4%; left: 8%; display: grid; gap: calc(var(--phone-h) * .012); padding: calc(var(--phone-h) * .014); border-radius: 99px; background: #05050a; }
+.lens i { width: calc(var(--phone-h) * .062); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #5b6b8c, #10131b 45%, #000); box-shadow: 0 0 0 2px #35334a; }
+
+.phone-screen { position: relative; height: 100%; overflow: hidden; border-radius: calc(var(--r) * .8); background: #000; }
+.screen { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; visibility: hidden; will-change: transform; }
+.screen:first-child { visibility: visible; }
+.lock, .home, .chat { font-size: calc(var(--phone-h) * .021); line-height: 1.35; }
+.lock, .home { background: linear-gradient(160deg, #2e1065, #4c1d95 45%, #0e4a5c); color: #fff; }
+.lock { padding: 22% 6% 0; text-align: center; }
+.lock-time { font: 700 5.6em/1 Anybody, sans-serif; font-stretch: 90%; }
+.lock-date { margin-top: .5em; font-weight: 500; }
+.note { display: flex; gap: .8em; align-items: center; margin-top: 62%; padding: .9em; border-radius: 1.3em; background: #fff; color: #0f172a; text-align: left; }
+.note img { width: 2.9em; aspect-ratio: 1; padding: .4em; border-radius: .8em; background: #ede9fe; }
+.note b { display: block; }
+.home { padding: 30% 8% 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.8em 1em; align-content: start; text-align: center; }
+.home img { width: 82%; aspect-ratio: 1; object-fit: cover; margin: 0 auto .4em; border-radius: 24%; background: #fff; }
+.home span { font-size: .86em; }
+.chat { background: #fff; color: #0f172a; padding: 16% 6% 0; }
+.chat-to { font-weight: 700; font-size: 1.25em; padding-bottom: .7em; margin-bottom: 1.2em; border-bottom: 1px solid #ddd6fe; }
+.msg { width: fit-content; max-width: 84%; padding: .7em 1em; margin-bottom: .6em; border-radius: 1.2em 1.2em 1.2em .3em; background: var(--purple); color: #fff; }
+.chat-box { position: absolute; inset: auto 6% 5%; padding: .75em 1.1em; border: 2px solid #c4b5fd; border-radius: 99px; color: #595973; }
+
+/* Nelson leaning in when the site loads (js/peek.js) */
+.peek { position: fixed; z-index: 9; right: 0; bottom: -7vh; height: min(66vh, 84vw); width: auto; max-width: none; visibility: hidden; transform-origin: 100% 100%; pointer-events: none; }
+
+.play { position: fixed; z-index: 8; right: var(--gutter); bottom: 24px; min-height: 48px; padding: 0 22px; border: 0; border-radius: 99px; background: var(--ink); color: var(--bg); font-weight: 650; font-size: 16px; }
+.play:hover { text-decoration: underline; text-underline-offset: .2em; }
+
+/* After the show: the bar needs a background, and there is nothing left to play */
+.solid .bar { background: var(--plain); color: var(--text); }
+.over .play { display: none; }
+
+/* Details */
+.details, .tools, .works { position: relative; z-index: 4; padding: clamp(80px, 11vw, 150px) var(--gutter); color: var(--text); background: var(--plain); }
+.details h2, .tools h2, .works h1 { font-size: clamp(44px, 7vw, 120px); margin-bottom: .3em; }
+.details > p, .tools > p, .works > p { max-width: 34em; }
+.details h3 { margin: clamp(56px, 7vw, 100px) 0 12px; font-size: clamp(26px, 2.6vw, 40px); font-stretch: 90%; color: var(--accent); }
+.jobs > div { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 4px clamp(24px, 5vw, 80px); padding-block: 20px; border-top: 2px solid var(--line); }
+.jobs dt { color: var(--quiet); }
+.jobs dd { max-width: 40em; }
+.jobs dd b { display: block; }
+
+.certs { margin-top: 10px; }
+.certs summary { width: fit-content; padding: 8px 0; color: var(--accent); font-weight: 600; cursor: pointer; }
+.certs ul { list-style: none; padding: 0; margin-top: 14px; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 18px; font-size: 15px; line-height: 1.35; }
+.certs img { border: 1px solid var(--line); margin-bottom: 8px; }
+.certs a { text-decoration: none; }
+.certs a:hover { text-decoration: underline; }
+
+/* Tools, drawn as a git graph (js/tools.js draws the lines) */
+.tools { background: var(--soft); overflow: clip; }
+.graph { position: relative; margin-top: clamp(48px, 6vw, 90px); display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); row-gap: 40px; }
+.graph svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.graph path { fill: none; stroke: var(--c); stroke-width: 5; stroke-linecap: round; }
+.branch { display: contents; --c: var(--purple); }
+.branch.two, .graph .two { --c: var(--cyan); } .branch.three, .graph .three { --c: var(--pink); } .graph .one { --c: var(--violet); }
+.branch li { list-style: none; position: relative; z-index: 1; text-align: center; font-size: 15px; font-weight: 550; line-height: 1.25; }
+.one li { grid-row: 1; } .two li { grid-row: 2; } .three li { grid-row: 3; }
+.branch li:nth-of-type(1) { --n: 0; } .branch li:nth-of-type(2) { --n: 1; } .branch li:nth-of-type(3) { --n: 2; }
+.branch li:nth-of-type(4) { --n: 3; } .branch li:nth-of-type(5) { --n: 4; } .branch li:nth-of-type(6) { --n: 5; }
+.one li { grid-column: calc(1 + var(--n)); } .two li { grid-column: calc(3 + var(--n)); } .three li { grid-column: calc(5 + var(--n)); }
+.node { display: grid; place-items: center; width: 68px; height: 68px; margin: 34px auto 10px; border-radius: 50%; background: #fff; border: 5px solid var(--c); color: #0f172a; font-weight: 700; }
+.node img { width: 34px; height: 34px; }
+.branch li:first-of-type::before { content: attr(data-branch); position: absolute; left: 50%; top: 0; transform: translateX(-34px); white-space: nowrap; font-weight: 700; color: var(--text); }
+
+.more { display: inline-block; margin-top: clamp(40px, 5vw, 70px); font-weight: 650; font-size: clamp(20px, 2.1vw, 32px); }
+.foot { position: relative; z-index: 4; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding: 32px var(--gutter) 96px; background: var(--bold); color: #fff; font-weight: 500; }
+
+.works article { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(20px, 4vw, 64px); align-items: center; margin-top: clamp(64px, 8vw, 120px); }
+.works article h2 { font-size: clamp(34px, 4vw, 64px); margin-bottom: .35em; }
+.works article img { width: 100%; height: auto; }
+.page-other .bar { position: absolute; }
+
+@media (max-width: 760px) {
+    :root { --phone-h: min(54svh, 470px); }
+    .stage { place-items: start center; padding-top: 62px; }
+    .halo { margin-top: calc(var(--phone-h) * .08); }
+    .copy, .right .copy { width: 100%; margin: 0; padding: 0 var(--gutter) 84px; justify-content: flex-end; }
+    .copy h2 { font-size: clamp(32px, 9.4vw, 46px); margin-bottom: .22em; }
+    .copy p { font-size: 16px; line-height: 1.42; }
+    .copy .links { margin-top: .3em; }
+    .copy .email { font-size: 20px; margin-top: .3em; }
+    .opener .copy { padding: 0 var(--gutter) 92px; }
+    .opener h1 { justify-content: flex-start; gap: .22em; font-size: 15.6vw; margin-bottom: .1em; }
+    .opener .copy > p { position: static; font-size: 19px; }
+    .pick { gap: 0 14px; }
+    .pick a { font-size: 15px; gap: 10px; padding: 4px 0; line-height: 1.2; }
+    .pick img { width: 38px; height: 38px; border-radius: 9px; }
+    .peek { height: 66vw; bottom: -5vh; }
+    .bar nav .wide { display: none; }
+    .play { bottom: 18px; }
+    .jobs > div, .works article { grid-template-columns: minmax(0, 1fr); }
+    /* The graph turns on its side, like git log --graph in a terminal */
+    .graph { display: block; }
+    .branch { display: block; padding: 0; margin: 0; }
+    .branch li { display: flex; align-items: center; gap: 14px; height: 64px; font-size: 17px; text-align: left; }
+    .two li { padding-left: 44px; } .three li { padding-left: 88px; }
+    .branch li:first-of-type { margin-top: 44px; }
+    .branch li:first-of-type::before { left: 68px; top: -28px; transform: none; }
+    .two li:first-of-type::before { left: 112px; } .three li:first-of-type::before { left: 156px; }
+    .node { width: 50px; height: 50px; margin: 0; border-width: 4px; font-size: 14px; }
+    .node img { width: 24px; height: 24px; }
+}
+
+/* Without JavaScript the words still read as a normal page */
+html:not(.js) :is(.stage, .theme) { display: none; }
+html:not(.js) .beat { height: auto; padding-block: 48px; }
+html:not(.js) .copy { position: static; height: auto; width: 100%; margin: 0; }
