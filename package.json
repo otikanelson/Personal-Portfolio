@@ -1,7 +1,7 @@
 {
   "name": "nelson-otika-portfolio",
   "version": "2.0.0",
-  "description": "Nelson Otika's portfolio: one phone presents six apps as you scroll",
+  "description": "Nelson Otika's portfolio: one phone presents seven apps as you scroll",
   "type": "module",
   "scripts": {
     "build": "node build.mjs",

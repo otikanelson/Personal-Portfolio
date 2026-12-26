@@ -128,9 +128,11 @@ export default [
         history: ['Nigeria is full of skilled artisans, but finding one usually depends on who you know. BizzBridge started from that gap.'],
         idea: ['A marketplace for artisans in Lagos. Customers search by craft and by local government area, look at past work, and send a booking request.', 'There are more than 26 kinds of craft to choose from, and separate accounts for customers, artisans and admins.'],
         role: ['I built the front end and the API behind it. It\'s also the project I\'ve chosen to review file by file for security.', 'The phone app came after the website. It uses the same accounts and orders, and adds chat, notifications and saved services.', 'Made with React, React Native, Expo, TypeScript, Node.js, Express and MongoDB.'],
-        links: [['Visit the site', 'https://bizzbridge.vercel.app/'], ['Read the code', 'https://github.com/otikanelson/BizzBridge']],
+        links: [['Visit the site', 'https://bizzbridge.vercel.app/'], ['Read the app\'s code', 'https://github.com/otikanelson/Bizzbridge-mobile-app'], ['Read the site\'s code', 'https://github.com/otikanelson/BizzBridge']],
         screens: [
+            [shot('bizzbridge-app-welcome'), 'First open', 'You can look around before making an account, join as an artisan, or try the app with a sample customer.'],
             [shot('bizzbridge-app-services'), 'Finding an artisan', 'Every listing shows the price, the area and the rating. Search, filter by craft or local government area, and tap the heart to save one for later.'],
+            [shot('bizzbridge-app-listing'), 'One listing, up close', 'Photos, reviews, the price and what you get for it. The button to ask for the job stays at the bottom while you read.'],
             [shot('bizzbridge-app-request'), 'Asking for the job', 'Pick an option, say what you need and choose a start date. Artisans can set one price, list a few options, or ask you to request a quote.'],
             [shot('bizzbridge-app-booking'), 'Following the job', 'Every job moves through the same four steps. Once the artisan accepts, the customer confirms a simple agreement before any work starts.'],
             [shot('bizzbridge-app-chat'), 'Talking it through', 'Each request has its own chat, so the details stay next to the job they\'re about.'],

@@ -67,10 +67,10 @@
             to.style.borderRadius = `${mix(30, 0, t)}%`;
             to.style.opacity = clamp(t * 5);
         },
-        // and back into its icon, bottom right on the home screen
+        // and back into its icon: BizzBridge, bottom left on the home screen
         close(from, to, t) {
             from.style.zIndex = 2;
-            from.style.transformOrigin = '81% 36%';
+            from.style.transformOrigin = '19% 53%';
             from.style.transform = `scale(${mix(1, .2, t)})`;
             from.style.borderRadius = `${mix(0, 30, t)}%`;
             from.style.opacity = clamp((1 - t) * 5);
@@ -154,7 +154,7 @@
     }
 
     // ── 6. "Play it for me": scrolls the show at a steady pace ──────
-    const TOUR_SECONDS = 60;
+    const TOUR_SECONDS = 66;
     let playing = false;
 
     function setPlaying(on) {

@@ -124,8 +124,8 @@
     .opener h1 { justify-content: flex-start; gap: .22em; font-size: 15.6vw; margin-bottom: .1em; }
     .opener .copy > p { position: static; font-size: 19px; }
     .pick { gap: 0 14px; }
-    .pick a { font-size: 15px; gap: 10px; padding: 4px 0; line-height: 1.2; }
-    .pick img { width: 38px; height: 38px; border-radius: 9px; }
+    .pick a { font-size: 15px; gap: 10px; padding: 3px 0; line-height: 1.2; }
+    .pick img { width: 34px; height: 34px; border-radius: 8px; }
     .peek { height: 66vw; bottom: -5vh; }
     .bar nav .wide { display: none; }
     .play { bottom: 18px; }

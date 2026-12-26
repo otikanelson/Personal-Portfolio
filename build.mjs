@@ -73,7 +73,7 @@ function page(p, next) {
 <body style="--bg:${bg};--ink:${ink};--accent:${accent};--on:${on}">
     <header class="bar">
         <a href="../index.html">Nelson Otika</a>
-        <nav aria-label="Main"><a href="${p.phone ? '../index.html#pick">All apps' : '../other-work.html">Other work'}</a></nav>
+        <nav aria-label="Main"><a href="${p.phone || p.heroPhone ? '../index.html#pick">All apps' : '../other-work.html">Other work'}</a></nav>
     </header>
 
     <main>
@@ -107,7 +107,7 @@ function page(p, next) {
     <a class="next" href="${next.slug}.html" style="background:${next.theme.bg};color:${next.theme.ink}"><span>Next project</span><b>${next.name}</b></a>
 
     <footer class="foot">
-        <p>Hiring for mobile, in Lagos or remote?</p>
+        <p>Hiring a mobile developer?</p>
         <p class="foot-email"><a href="mailto:otikanelson29@gmail.com">otikanelson29@gmail.com</a></p>
         <div>
             <p>Nelson Otika, Lagos, Nigeria</p>
