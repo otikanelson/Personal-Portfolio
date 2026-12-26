@@ -105,7 +105,6 @@
 .branch li:first-of-type::before { content: attr(data-branch); position: absolute; left: 50%; top: 0; transform: translateX(-34px); white-space: nowrap; font-weight: 700; color: var(--text); }
 
 .more { display: inline-block; margin-top: clamp(40px, 5vw, 70px); font-weight: 650; font-size: clamp(20px, 2.1vw, 32px); }
-.foot { position: relative; z-index: 4; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding: 32px var(--gutter) 96px; background: var(--bold); color: #fff; font-weight: 500; }
 
 .works article { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(20px, 4vw, 64px); align-items: center; margin-top: clamp(64px, 8vw, 120px); }
 .works article h2 { font-size: clamp(34px, 4vw, 64px); margin-bottom: .35em; }
