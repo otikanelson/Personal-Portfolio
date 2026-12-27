@@ -181,7 +181,7 @@ export default [
         slug: 'scenory', name: 'Scenory', hero: shot('scenory-start'),
         line: 'A desktop tool for planning a story, shot by shot.',
         theme: { bg: '#24170d', ink: '#fff3e6', accent: '#ff9a3d', on: '#24170d' },
-        history: ['Scenory is my move away from phones and browsers: a proper desktop app, built in Java. It\'s still in progress.'],
+        history: ['Scenory is my move away from phones and browsers: a proper desktop app, built in Java.  I built it to help my friend who is an animator, have a way of quickly putting down animation ideas before refinement and posting them on youtube.'],
         idea: ['Animators and short-film makers plan scenes as a row of rough drawings. Scenory gives them one place to sketch panels, put them in order and add notes.'],
         role: ['I\'m designing and building it on my own.', 'Made with JavaFX.'],
         links: [['Visit the site', 'https://scenorys.vercel.app/'], ['Read the code', 'https://github.com/otikanelson/Scenory']],
